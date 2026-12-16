@@ -319,7 +319,7 @@ ABOUT = {
   ("h2","Where we work"),
   ("p","Most searches are in San Francisco and New York, where the AI startups and the candidate pool are concentrated. We also work with teams in Seattle, Los Angeles and Austin."),
   ("h2","The company"),
-  ("p","Technical Recruiters LLC is a registered limited liability company. Reach us at <a class=\"inline\" href=\"mailto:sam@technicalrecruiters.biz\">sam@technicalrecruiters.biz</a>, or book a 30 minute intake call using the link on this page."),
+  ("p","Technical Recruiters LLC is a registered limited liability company. Reach us at <a class=\"inline\" href=\"mailto:sam@technicalrecruiters.biz\">sam@technicalrecruiters.biz</a>."),
  ],
 }
 

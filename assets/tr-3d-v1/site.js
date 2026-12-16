@@ -19,7 +19,7 @@ function showInquiry(link){
   candidate.hidden=!isCandidate;company.hidden=isCandidate;
   audience.textContent=isCandidate?'For candidates':'For companies';
   modalTitle.textContent=isCandidate?'Explore roles':'Hire with us';
-  context.textContent=isCandidate?'Share your LinkedIn profile or a short summary. We’ll compare your experience with open roles and email you the result. It’s free.':'Tell us about your team and the person you’re looking for, or book a call below.';
+  context.textContent=isCandidate?'Share your LinkedIn profile or a short summary. We’ll compare your experience with open roles and email you the result. It’s free.':'Tell us about your team and the person you’re looking for.';
   if(link.hasAttribute('data-role'))candidate.elements.interest.selectedIndex=Number(link.dataset.role);
   if(link.dataset.hire)company.elements.role_hiring.value=link.dataset.hire;
   intake.showModal();intake.scrollTop=0;

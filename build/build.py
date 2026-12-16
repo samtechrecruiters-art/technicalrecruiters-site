@@ -5,7 +5,6 @@ import json, html, os, datetime
 from content import ROLES, ABOUT, PLACEMENTS_PAGE
 
 SITE = "https://technicalrecruiters.biz"
-BOOK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ1-F_s8aI-SgJgVVm9vL-GoWoNCXweWznThkTkxh9ZaDxmDvNqA6Y6GyefdulDhYhVtTOB82xdd"
 TODAY = datetime.date.today().isoformat()
 
 LOGO = '<svg class="mark" viewBox="256 315 494 545" aria-hidden="true"><path fill="currentColor" d="M508 315H750V557H628V436H508Z"/><path fill="#CE6F67" d="M332 436H508V557H256Z"/><path fill="#CE6F67" d="M508 557H628V793L508 860Z"/></svg>'
@@ -93,9 +92,9 @@ def role_side(current):
     return f'''<aside class="side">
   <div class="card">
     <p class="eyebrow">Hiring this seat?</p>
-    <h3>Book a 30 minute intake call</h3>
-    <p>Weekdays 4 to 7pm ET on Google Meet. Bring the job description and target comp if you have them.</p>
-    <a class="btn btn-primary" href="{BOOK}" target="_blank" rel="noopener">Grab a time</a>
+    <h3>Tell us what you need</h3>
+    <p>Include the job description and target compensation if you have them.</p>
+    <a class="btn btn-primary" href="/#company-form">Share the role</a>
     <p>Or email <a class="inline" href="mailto:sam@technicalrecruiters.biz">sam@technicalrecruiters.biz</a></p>
   </div>
   <div class="card">
@@ -129,7 +128,7 @@ def build_role(r):
   <p class="eyebrow">{esc(r["eyebrow"])}</p>
   <h1>{r["h1"]}</h1>
   <p class="lede">{r["lede"]}</p>
-  <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="{BOOK}" target="_blank" rel="noopener">Book an intake call</a><a class="btn btn-ghost" href="/#company-form">Send the role</a></div>
+  <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="/#company-form">Tell us about the role</a></div>
 </div>
 <section style="padding-top:0"><div class="wrap article">
   <article class="prose">
@@ -160,7 +159,7 @@ def build_hire_index():
     body += f'''
 <div class="wrap page-hero">{c_html}<p class="eyebrow">For companies</p><h1>Hire the seats AI startups <em>struggle to fill.</em></h1>
 <p class="lede">Each guide below covers what the role really is at a seed to Series C startup, what strong candidates look like on paper and in interviews, the mistakes that cost founders months, and how we run the search.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="{BOOK}" target="_blank" rel="noopener">Book an intake call</a><a class="btn btn-ghost" href="/placements/">See placements</a></div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="/#company-form">Tell us about the role</a><a class="btn btn-ghost" href="/placements/">See placements</a></div></div>
 <section style="padding-top:0"><div class="wrap grid3">{cards}</div></section>
 ''' + FOOT
     write(path, body)
@@ -182,7 +181,7 @@ def build_about():
     <div class="people"><div class="avatar" aria-hidden="true">SK</div><div style="display:grid;gap:12px">{prose(ABOUT["intro"])}</div></div>
     {prose(ABOUT["body"])}
   </article>
-  <aside class="side"><div class="card"><p class="eyebrow">Work with Sam</p><h3>Companies</h3><p>30 minute intake call, weekdays 4 to 7pm ET.</p><a class="btn btn-primary" href="{BOOK}" target="_blank" rel="noopener">Grab a time</a><h3 style="margin-top:8px">Candidates</h3><p>Share your background and we will reply if there is a fit. Always free.</p><a class="btn btn-ghost" href="/#candidate-form">Share your background</a></div>
+  <aside class="side"><div class="card"><p class="eyebrow">Work with Sam</p><h3>Companies</h3><p>Tell us who you’re hiring and what they’ll work on.</p><a class="btn btn-primary" href="/#company-form">Share the role</a><h3 style="margin-top:8px">Candidates</h3><p>Share your background and we will reply if there is a fit. Always free.</p><a class="btn btn-ghost" href="/#candidate-form">Share your background</a></div>
   <div class="card"><p class="eyebrow">Elsewhere</p><ul><li><a href="https://www.linkedin.com/in/samuelkwak/" target="_blank" rel="noopener">Sam on LinkedIn</a></li><li><a href="https://www.linkedin.com/company/ustechnical-recruiters/" target="_blank" rel="noopener">Technical Recruiters on LinkedIn</a></li><li><a href="mailto:sam@technicalrecruiters.biz">sam@technicalrecruiters.biz</a></li></ul></div></aside>
 </div></section>
 ''' + FOOT
@@ -208,7 +207,7 @@ def build_placements():
   <figure class="proof" style="margin:0"><div class="stat">24<small>Days to offer letter</small></div><div><blockquote>"Helped us hire strong talent with a few submissions and we ended up sending an offer letter in 24 days."</blockquote><cite>Hiring team, Series B YC-backed startup</cite></div></figure>
   <div><div class="sec-head"><p class="eyebrow">Record</p><h2>Recent placements</h2><p class="lede">Candidate names are never published. Company names appear only with the client's permission.</p></div>
   <div class="placements">{cards}</div></div>
-  <div class="cta-band"><div><h2>Want your seat on this page?</h2><p>Book a 30 minute intake call and we will tell you plainly whether this is a search we can win for you.</p></div><a class="btn" href="{BOOK}" target="_blank" rel="noopener">Grab a time</a></div>
+  <div class="cta-band"><div><h2>Want your seat on this page?</h2><p>Share what you need and we’ll let you know whether we can help.</p></div><a class="btn" href="/#company-form">Tell us about the role</a></div>
 </div></section>
 ''' + FOOT
     write(path, body)
