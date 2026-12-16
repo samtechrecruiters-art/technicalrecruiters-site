@@ -1,228 +1,271 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Technical Recruiters | BizOps, Chief of Staff &amp; FDE Hiring for AI Startups</title>
-<meta name="description" content="Recruiting for seed to Series C AI startups: BizOps, Chief of Staff, forward deployed and GTM talent in SF, NYC, Seattle, LA and Austin. Free for candidates.">
-<link rel="canonical" href="https://technicalrecruiters.biz/">
-<meta property="og:title" content="Technical Recruiters">
-<meta property="og:description" content="Top 5% talent for venture-backed AI startups. Free for candidates.">
-<meta property="og:url" content="https://technicalrecruiters.biz/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Technical Recruiters">
-<meta property="og:image" content="https://technicalrecruiters.biz/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EmploymentAgency", "name": "Technical Recruiters LLC", "url": "https://technicalrecruiters.biz/", "logo": "https://technicalrecruiters.biz/og-image.png", "email": "sam@technicalrecruiters.biz", "description": "Recruiting agency placing BizOps, Chief of Staff, forward deployed, GTM and engineering talent at venture-backed AI startups.", "areaServed": ["San Francisco", "New York", "Seattle", "Los Angeles", "Austin"], "founder": {"@type": "Person", "name": "Sam Kwak", "url": "https://technicalrecruiters.biz/about/"}, "sameAs": ["https://www.linkedin.com/company/ustechnical-recruiters/"]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this free for candidates?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Candidates never pay anything. Our fees are paid by the hiring company."}}, {"@type": "Question", "name": "What kinds of roles do you focus on?", "acceptedAnswer": {"@type": "Answer", "text": "Founding BizOps, Chief of Staff, forward deployed and deployment roles, implementation, GTM and growth, and software engineering at AI and venture-backed startups."}}, {"@type": "Question", "name": "What stage are the companies?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly seed through Series C startups backed by leading investors."}}, {"@type": "Question", "name": "How long does a placement take?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a matter of weeks. One Series B client sent an offer letter 24 days after our first submissions."}}, {"@type": "Question", "name": "Do you have remote or international roles?", "acceptedAnswer": {"@type": "Answer", "text": "Some, but options are limited. Most of our companies prefer candidates in or willing to relocate to the San Francisco Bay Area or New York."}}]}</script>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#F7F5F4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Schibsted+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f7">
+  <script>
+  (() => {
+    const key = 'technical-recruiters.theme';
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    let preference;
+    try { preference = localStorage.getItem(key); } catch {}
+    const explicit = () => preference === 'light' || preference === 'dark';
+    const paint = () => {
+      const dark = explicit() ? preference === 'dark' : system.matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content',dark ? '#151416' : '#fbfaf8');
+      const button = document.getElementById('theme-toggle');
+      if (button) {
+        button.hidden = false;
+        button.setAttribute('aria-pressed', String(dark));
+        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      }
+    };
+    paint();
+    document.addEventListener('DOMContentLoaded', () => {
+      const button = document.getElementById('theme-toggle');
+      paint();
+      button.addEventListener('click', () => {
+        preference = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        paint();
+        try { localStorage.setItem(key, preference); } catch {}
+      });
+    }, {once:true});
+    const sync = () => { if (!explicit()) paint(); };
+    if (system.addEventListener) system.addEventListener('change', sync);
+    else if (system.addListener) system.addListener(sync);
+    window.addEventListener('storage', event => {
+      if (event.key === key || event.key === null) {
+        preference = event.newValue;
+        paint();
+      }
+    });
+  })();
+  </script>
+  <title>Technical Recruiters | AI startup recruiting</title>
+  <meta name="description" content="Technical Recruiters connects engineers and operators with venture-backed AI startups. Find your next role or hire for your team from seed to Series C.">
+  <link rel="canonical" href="https://technicalrecruiters.biz/">
+  <meta property="og:title" content="Technical Recruiters">
+  <meta property="og:description" content="Find engineering and operations roles at venture-backed AI startups. Free for candidates.">
+  <meta property="og:url" content="https://technicalrecruiters.biz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Technical Recruiters">
+  <meta property="og:image" content="https://technicalrecruiters.biz/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"EmploymentAgency","name":"Technical Recruiters LLC","url":"https://technicalrecruiters.biz/","logo":"https://technicalrecruiters.biz/og-image.png","description":"Recruiting agency placing BizOps, Chief of Staff, forward deployed, GTM and engineering talent at venture-backed AI startups.","areaServed":["San Francisco","New York","Seattle","Los Angeles","Austin"],"sameAs":["https://www.linkedin.com/company/ustechnical-recruiters/"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Founding BizOps", "acceptedAnswer": {"@type": "Answer", "text": "The first operations hire builds the systems a founder has been running by hand. Look for someone who can define a metric, get the team to use it and change a decision with it.\n          I'm interested\n          Hire for this role\n          Hiring guide\n        "}}, {"@type": "Question", "name": "Chief of Staff", "acceptedAnswer": {"@type": "Answer", "text": "A founder’s partner on decisions and projects that cut across teams. Strong candidates can turn a messy discussion into a clear recommendation and take responsibility for what happens next.\n          I'm interested\n          Hire for this role\n          Hiring guide\n        "}}, {"@type": "Question", "name": "Forward Deployed Engineering", "acceptedAnswer": {"@type": "Answer", "text": "These engineers and deployment strategists work alongside customers to get AI products running in production. The key question is what they personally shipped and how it changed the customer’s workflow.\n          I'm interested\n          Hire for this role\n          Hiring guide\n        "}}, {"@type": "Question", "name": "Implementation & Solutions", "acceptedAnswer": {"@type": "Answer", "text": "Implementation leads and solutions engineers take customers from kickoff to rollout. They map integrations, work through blockers and help the people using the product adopt it.\n          I'm interested\n          Hire for this role\n          Hiring guide\n        "}}, {"@type": "Question", "name": "GTM & Growth", "acceptedAnswer": {"@type": "Answer", "text": "The first sellers and growth hires work alongside founders to find buyers, close deals and build a sales process the next hire can repeat.\n          I'm interested\n          Hire for this role\n          Hiring guide\n        "}}, {"@type": "Question", "name": "Software Engineering", "acceptedAnswer": {"@type": "Answer", "text": "Product, infrastructure and AI engineers build the core product. Early teams need people who can decide what to build, ship it and keep it reliable as usage grows.\n          I'm interested\n          Hire for this role\n          Hiring guide\n        "}}, {"@type": "Question", "name": "Do candidates pay a fee?", "acceptedAnswer": {"@type": "Answer", "text": "No. The company that hires you pays our fee. Working with us is free for candidates."}}, {"@type": "Question", "name": "Where are most of the roles?", "acceptedAnswer": {"@type": "Answer", "text": "Most searches are in the San Francisco Bay Area and New York. We also work with teams in Seattle, Los Angeles and Austin. Remote and international openings are less common."}}, {"@type": "Question", "name": "Which startups do you work with?", "acceptedAnswer": {"@type": "Answer", "text": "We focus on venture-backed AI startups from seed through Series C. Some are making their first hire in a function. Others are growing an established team."}}, {"@type": "Question", "name": "How long does a search take?", "acceptedAnswer": {"@type": "Answer", "text": "Most searches take a few weeks. Timing depends on the role and the interview process. One Series B team made an offer 24 days after our first introductions."}}]}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/tr-3d-v1/favicon.svg">
+  <link rel="stylesheet" href="assets/tr-3d-v1/styles.css">
 </head>
-<body>
-
+<body id="top">
+<a class="skip" href="#roles">Skip to roles</a>
 <header>
-  <nav class="wrap nav" aria-label="Main">
-    <a class="brand" href="#top"><svg class="mark" viewBox="256 315 494 545" aria-hidden="true"><path fill="currentColor" d="M508 315H750V557H628V436H508Z"/><path fill="#CE6F67" d="M332 436H508V557H256Z"/><path fill="#CE6F67" d="M508 557H628V793L508 860Z"/></svg>Technical Recruiters</a>
-    <ul>
-      <li><a href="#candidates">Candidates</a></li>
-      <li><a href="/hire/">Hire</a></li>
-      <li><a href="/placements/">Placements</a></li>
-      <li><a href="/about/">About</a></li>
-    </ul>
-    <a class="btn btn-primary" href="#contact">Get in touch</a>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" aria-label="Technical Recruiters home" href="#top"><svg class="mark" viewBox="256 315 494 545" aria-hidden="true"><path fill="currentColor" d="M508 315H750V557H628V436H508Z"/><path fill="#CE6F67" d="M332 436H508V557H256Z"/><path fill="#CE6F67" d="M508 557H628V793L508 860Z"/></svg>Technical Recruiters</a>
+    <div class="navlinks" id="menu">
+      <a href="#candidate-form" data-open="candidate">For candidates</a>
+      <a href="#company-form" data-open="company">For companies</a>
+      <a href="#placements">Placements</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav-mobile">Get in touch</a>
+    </div>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode" hidden>
+        <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1A9.1 9.1 0 0 1 9.9 3.1a9.1 9.1 0 1 0 11 11Z"/></svg>
+        <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"/></svg>
+      </button>
+      <a href="#contact" class="button dark">Get in touch</a>
+      <button type="button" id="toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="menu"><svg class="icon menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+    </div>
   </nav>
 </header>
-
-<main id="top">
-  <div class="wrap hero">
-    <div>
-      <p class="eyebrow">Recruiting for venture-backed AI startups</p>
-      <h1>Top 5% talent drives <em>innovation.</em></h1>
-      <p class="lede">We place exceptional operators and engineers at high-growth startups backed by leading investors, from seed through Series C. Quality first, and fast.</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="#candidate-form">I'm exploring roles</a>
-        <a class="btn btn-ghost" href="#company-form">I'm hiring</a>
+<main>
+  <section class="intro">
+    <div class="hero wrap">
+      <div class="pitch">
+        <p class="kicker">Recruiting for AI startups</p>
+        <h1>Top 5% talent<br>drives <em>innovation.</em></h1>
+        <p class="lede">We connect exceptional engineers and operators with venture-backed AI startups, from seed to Series C.</p>
+        <div class="ctas"><a class="button primary" href="#candidate-form" data-open="candidate"><svg class="icon person" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.8"/><path d="M4.6 20v-1.8c0-3.2 2.5-5.1 5.7-5.1h3.4c3.2 0 5.7 1.9 5.7 5.1V20"/></svg>I'm exploring roles</a><a class="button outline" href="#company-form" data-open="company"><svg class="icon bag" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13.5" rx="2.5"/><path d="M8 7V5c0-1 .7-1.8 1.7-1.8h4.6C15.3 3.2 16 4 16 5v2M3 12q9 4 18 0M12 13.5V16"/></svg>I'm hiring</a></div>
       </div>
-      <p class="cities" aria-label="Markets"><span>San Francisco</span><span>New York</span><span>Seattle</span><span>Los Angeles</span><span>Austin</span></p>
-    </div>
-
-    <aside class="board" aria-label="Seats we fill">
-      <div class="board-top"><span>Seats we fill</span><span class="live">Hiring now</span></div>
-      <ol>
-        <li><div><b>Founding BizOps</b><small>Strategy and operations, first hire</small></div><span class="tag">Seed to B</span></li>
-        <li><div><b>Chief of Staff</b><small>Right hand to the founder</small></div><span class="tag">Seed to C</span></li>
-        <li><div><b>Forward Deployed / Deployment</b><small>Customer-facing technical delivery</small></div><span class="tag">SF / NYC</span></li>
-        <li><div><b>GTM and Account Executive</b><small>First sellers and growth</small></div><span class="tag">Series A+</span></li>
-        <li><div><b>Software Engineering</b><small>Product and infrastructure</small></div><span class="tag">All stages</span></li>
-      </ol>
-      <div class="board-foot"><span>Free for candidates</span><strong><a href="/placements/" style="color:inherit;text-decoration:none">Series B client: offer in 24 days</a></strong></div>
-    </aside>
-  </div>
-
-  <section id="candidates" style="padding-top:0">
-    <div class="wrap"><div class="sec-head"><p class="eyebrow">Two ways to work with us</p><h2>Recruiting for candidates and the AI startups hiring them</h2></div></div>
-    <div class="wrap paths">
-      <article class="path">
-        <p class="eyebrow">For candidates</p>
-        <h3>Get matched with startups worth your time</h3>
-        <ul>
-          <li>Roles at top-tier startups backed by leading investors</li>
-          <li>Matched to your goals, comp floor and location</li>
-          <li>A straight read on fit before you spend time interviewing</li>
-          <li>Always free for you</li>
-        </ul>
-        <a class="btn btn-primary" href="#candidate-form">Share your background</a>
-      </article>
-      <article class="path" id="companies">
-        <p class="eyebrow">For companies</p>
-        <h3>Hire the top 5% of the startup ecosystem</h3>
-        <ul>
-          <li>Pre-vetted candidates for the seats that are hardest to fill</li>
-          <li>A few strong submissions instead of a pile of resumes</li>
-          <li>Rapid, quality-first placement</li>
-          <li>Built for seed through Series C teams</li>
-        </ul>
-        <a class="btn btn-ghost" href="#company-form">Tell us about the role</a>
-      </article>
-    </div>
-  </section>
-
-  <section id="roles" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">What we place</p>
-        <h2>The roles AI startups struggle to fill</h2>
-      </div>
-      <div class="roles">
-        <a class="role" href="/hire/founding-bizops/" style="text-decoration:none"><span>Operations</span><h3>Founding BizOps</h3><p>Operators who build the first systems, metrics and plans.</p><span style="color:var(--accent);text-transform:none;letter-spacing:0;font:600 14px var(--body)">Hiring guide</span></a>
-        <a class="role" href="/hire/chief-of-staff/" style="text-decoration:none"><span>Leadership</span><h3>Chief of Staff</h3><p>High-judgment generalists who extend the founder.</p><span style="color:var(--accent);text-transform:none;letter-spacing:0;font:600 14px var(--body)">Hiring guide</span></a>
-        <a class="role" href="/hire/forward-deployed-engineers/" style="text-decoration:none"><span>Technical delivery</span><h3>Forward Deployed</h3><p>Deployment strategists and FDEs who ship with customers.</p><span style="color:var(--accent);text-transform:none;letter-spacing:0;font:600 14px var(--body)">Hiring guide</span></a>
-        <a class="role" href="/hire/implementation-and-solutions/" style="text-decoration:none"><span>Customer</span><h3>Implementation</h3><p>Onboarding and solutions leads for complex products.</p><span style="color:var(--accent);text-transform:none;letter-spacing:0;font:600 14px var(--body)">Hiring guide</span></a>
-        <a class="role" href="/hire/gtm-and-growth/" style="text-decoration:none"><span>Revenue</span><h3>GTM and Growth</h3><p>Account executives, growth and marketing builders.</p><span style="color:var(--accent);text-transform:none;letter-spacing:0;font:600 14px var(--body)">Hiring guide</span></a>
-        <a class="role" href="/hire/software-engineers/" style="text-decoration:none"><span>Engineering</span><h3>Software Engineers</h3><p>Product, platform and AI engineers.</p><span style="color:var(--accent);text-transform:none;letter-spacing:0;font:600 14px var(--body)">Hiring guide</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Three steps, no wasted interviews</h2>
-      </div>
-      <div class="steps">
-        <div class="step"><h3>Share the brief</h3><p>Fill out a short form about what you're looking for, or the role you need filled.</p></div>
-        <div class="step"><h3>We connect</h3><p>If there's alignment, we set up a call to go deeper on goals, comp and timing.</p></div>
-        <div class="step"><h3>Get submitted</h3><p>We submit you to relevant opportunities, or send the company a short list of strong candidates.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <figure class="proof" style="margin:0">
-        <div class="stat">24<small>Days to offer letter</small></div>
-        <div>
-          <blockquote>"Helped us hire strong talent with a few submissions and we ended up sending an offer letter in 24 days."</blockquote>
-          <cite>Hiring team, Series B YC-backed startup &middot; <a class="inline" href="/placements/">See placements</a></cite>
+      <figure class="scene">
+        <div class="model" tabindex="0" role="group" aria-label="Interactive 3D profile badge. Drag or use the arrow keys to rotate. Press Home to reset.">
+          <img src="assets/tr-3d-v1/profile.webp" alt="" width="1360" height="1140" fetchpriority="high" draggable="false">
+          <canvas width="680" height="570" aria-hidden="true"></canvas>
         </div>
+        <figcaption class="orbit-control" hidden>
+          <svg class="icon rotate" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5C2.6 15.4 1 14 1 12c0-3.2 5-5.5 11-5.5S23 8.8 23 12s-5 5.5-11 5.5H9m3-3-3 3 3 3"/><path d="M12 3v8"/></svg><span>Drag to rotate</span>
+          <button class="home" aria-label="Reset view" title="Reset view"><svg class="icon reset" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+          <button class="pause" aria-label="Pause animation" title="Pause animation"><svg class="icon pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg><svg class="icon play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+        </figcaption>
       </figure>
     </div>
   </section>
-
-  <section id="faq" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">FAQ</p>
-        <h2>Common questions</h2>
-      </div>
-      <div class="faq">
-        <details><summary>Is this free for candidates?</summary><p>Yes. Candidates never pay anything. Our fees are paid by the hiring company.</p></details>
-        <details><summary>What kinds of roles do you focus on?</summary><p>Founding BizOps, Chief of Staff, forward deployed and deployment roles, implementation, GTM and growth, and software engineering at AI and venture-backed startups.</p></details>
-        <details><summary>What stage are the companies?</summary><p>Mostly seed through Series C startups backed by leading investors.</p></details>
-        <details><summary>How long does a placement take?</summary><p>Usually a matter of weeks. One Series B client sent an offer letter 24 days after our first submissions.</p></details>
-        <details><summary>Do you have remote or international roles?</summary><p>Some, but options are limited. Most of our companies prefer candidates in or willing to relocate to the San Francisco Bay Area or New York.</p></details>
-      </div>
+  <div class="markets"><div class="wrap"><div class="cities" aria-label="Markets we serve">
+  <div><svg viewBox="0 0 132 64" aria-hidden="true">
+    <path class="sun" d="M51 37a15 15 0 1 1 30 0z"/>
+    <path d="M8 55h116M15 59h13m5 0h12m35 0h26m4 0h6M8 49h18l8 6M124 49h-18l-8 6M10 42h112M10 46h112"/>
+    <path d="M36 55V8h3v47m-10 0V8h3v47m61 0V8h3v47m4 0V8h3v47M29 11h10m-10 8h10m-10 9h10m-10 9h10M93 11h10m-10 8h10m-10 9h10m-10 9h10"/>
+    <path d="M10 40q10-6 19-29m10 0q27 46 54 0m10 0q9 23 19 29M16 35v7m6-14v14m23-22v22m6-15v15m6-11v11m6-9v9m6-9v9m6-11v11m6-15v15m6-22v22m23-14v14m6-7v7"/>
+    <path class="sky" d="M15 20h8M50 12h14m4 0h7m37 11h7"/>
+  </svg>San Francisco</div>
+  <div><svg viewBox="0 0 132 64" aria-hidden="true">
+    <circle class="sun" cx="81" cy="28" r="13"/>
+    <path d="M14 56h104M20 59h25m47 0h13M20 56V42h10v14m0-8h7m0 8V30h11v26m1-14h7m0 14V27h3V16h4V9h4v7h4v11h3v29m-9-47V3M59 20h12m-11 11v21m5-29v29m5-21v21m4-14h8v18m0-13h4V29h4v-5h4v5h4v27m0-16h11v16M27 42v-8m57 4v-4m7-2v19m3-19v19M40 34h4m-4 5h4m-4 5h4m-4 5h4m58-5h4m-4 5h4"/>
+    <path class="sky" d="M21 24h12m6-6h9m55 12h12M83 13h16"/>
+  </svg>New York</div>
+  <div><svg viewBox="0 0 132 64" aria-hidden="true">
+    <circle class="sun" cx="46" cy="29" r="14"/>
+    <path d="M10 56h112m-97 4h26m30 0h26M16 56V44h8v12m0-7h5V37h11v19m0-12h9v12m34 0V41h8v15m0-21h11v21m-11-21v11m4-11v-5h4v5m3 12h10v9M66 3v11m-7 0h14l6 4H53l6-4zm-8 4h30l-6 6H57l-6-6zm5 3h20M60 24q4 12-5 32m17-32q-4 12 5 32m-11-32v32m-5 0 5-14 5 14M33 41v10m4-10v10m58-12v11m4-11v11"/>
+    <path class="sky" d="M15 31h9m4-8h10m43-11h9m-5 11h18"/>
+  </svg>Seattle</div>
+  <div><svg viewBox="0 0 132 64" aria-hidden="true">
+    <circle class="sun" cx="71" cy="26" r="16"/>
+    <path d="M10 56h112M19 60h24m37 0h19M11 48l8-4 12 4 12-7 9 3 13-9 13 6 12-3 13 7 17-2M44 56l16-9 10 2 11-6 13 4 7-1m-47-5v-5m5 1v-5m5 2v-5m5 6v-5m5 7v-5m5 7v-5m5 4v-5"/>
+    <path d="M24 55q9-20 7-34-5-2-11 7 1-10 11-7-6-9-14-5 7-7 14 5-4-9 1-12 0 6-1 12 4-11 14-8-8 1-14 8 10-7 16 2-9-4-16-2 9 0 8 9-3-6-8-9m-4 34q8-17 4-34M108 56q-6-14-5-29-6-4-11 2 4-9 11-2-4-9-10-9 7-2 10 9 0-7 5-10 0 5-5 10 9-9 14-2-7-2-14 2 9-1 10 7-4-6-10-7-4 2-6 8m6-8q0 15 8 29"/>
+    <path class="sky" d="M47 24h8m28-11h10"/>
+  </svg>Los Angeles</div>
+  <div><svg viewBox="0 0 132 64" aria-hidden="true">
+    <circle class="sun" cx="80" cy="29" r="14"/>
+    <path d="M10 56h112m-102 4h23m40 0h20M20 56V40h30m32 0h30v16M17 40l7-6h21l6 6m30 0 6-6h21l7 6M50 56V39h32v17m-36-17 20-10 20 10H46zm10-6v-7h20v7m-17-7q-1-11 7-13 8 2 7 13m-10 0q0-9 3-12 3 3 3 12m-5-13V9h4v4m-2-4V4m-12 39h24m-24 9h24m-22-9v9m5-9v9m5-9v9m5-9v9m5-9v9M25 44v7m6-7v7m6-7v7m6-7v7m46-7v7m6-7v7m6-7v7m6-7v7"/>
+    <path class="sky" d="M18 26h14m5-8h9m51 8h12m-25-14h11"/>
+  </svg>Austin</div>
+</div></div></div>
+  <section class="block wrap split" id="roles">
+    <div class="section-intro">
+      <p class="kicker">Our focus</p>
+      <h2>Roles we fill</h2>
+      <p>From a founder’s first operations hire to the engineers working directly with customers, these are the searches we know best.</p>
+    </div>
+    <div class="accordion roles">
+      <details name="role-guide">
+        <summary>Founding BizOps</summary>
+        <div class="answer"><p>The first operations hire builds the systems a founder has been running by hand. Look for someone who can define a metric, get the team to use it and change a decision with it.</p>
+          <div class="actions"><a href="#candidate-form" data-open="candidate" data-role="0">I'm interested</a>
+          <a href="#company-form" data-open="company" data-hire="Founding BizOps">Hire for this role</a>
+          <a href="https://technicalrecruiters.biz/hire/founding-bizops/" target="_blank" rel="noopener">Hiring guide</a></div>
+        </div>
+      </details>
+      <details name="role-guide">
+        <summary>Chief of Staff</summary>
+        <div class="answer"><p>A founder’s partner on decisions and projects that cut across teams. Strong candidates can turn a messy discussion into a clear recommendation and take responsibility for what happens next.</p>
+          <div class="actions"><a href="#candidate-form" data-open="candidate" data-role="1">I'm interested</a>
+          <a href="#company-form" data-open="company" data-hire="Chief of Staff">Hire for this role</a>
+          <a href="https://technicalrecruiters.biz/hire/chief-of-staff/" target="_blank" rel="noopener">Hiring guide</a></div>
+        </div>
+      </details>
+      <details name="role-guide">
+        <summary>Forward Deployed Engineering</summary>
+        <div class="answer"><p>These engineers and deployment strategists work alongside customers to get AI products running in production. The key question is what they personally shipped and how it changed the customer’s workflow.</p>
+          <div class="actions"><a href="#candidate-form" data-open="candidate" data-role="2">I'm interested</a>
+          <a href="#company-form" data-open="company" data-hire="Forward Deployed Engineering">Hire for this role</a>
+          <a href="https://technicalrecruiters.biz/hire/forward-deployed-engineers/" target="_blank" rel="noopener">Hiring guide</a></div>
+        </div>
+      </details>
+      <details name="role-guide">
+        <summary>Implementation & Solutions</summary>
+        <div class="answer"><p>Implementation leads and solutions engineers take customers from kickoff to rollout. They map integrations, work through blockers and help the people using the product adopt it.</p>
+          <div class="actions"><a href="#candidate-form" data-open="candidate" data-role="3">I'm interested</a>
+          <a href="#company-form" data-open="company" data-hire="Implementation & Solutions">Hire for this role</a>
+          <a href="https://technicalrecruiters.biz/hire/implementation-and-solutions/" target="_blank" rel="noopener">Hiring guide</a></div>
+        </div>
+      </details>
+      <details name="role-guide">
+        <summary>GTM & Growth</summary>
+        <div class="answer"><p>The first sellers and growth hires work alongside founders to find buyers, close deals and build a sales process the next hire can repeat.</p>
+          <div class="actions"><a href="#candidate-form" data-open="candidate" data-role="4">I'm interested</a>
+          <a href="#company-form" data-open="company" data-hire="GTM & Growth">Hire for this role</a>
+          <a href="https://technicalrecruiters.biz/hire/gtm-and-growth/" target="_blank" rel="noopener">Hiring guide</a></div>
+        </div>
+      </details>
+      <details name="role-guide">
+        <summary>Software Engineering</summary>
+        <div class="answer"><p>Product, infrastructure and AI engineers build the core product. Early teams need people who can decide what to build, ship it and keep it reliable as usage grows.</p>
+          <div class="actions"><a href="#candidate-form" data-open="candidate" data-role="5">I'm interested</a>
+          <a href="#company-form" data-open="company" data-hire="Software Engineering">Hire for this role</a>
+          <a href="https://technicalrecruiters.biz/hire/software-engineers/" target="_blank" rel="noopener">Hiring guide</a></div>
+        </div>
+      </details>
     </div>
   </section>
-
-  <section id="contact" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Get in touch</p>
-        <h2>Tell us what you're looking for</h2>
-        <p class="lede">We read every submission and reply if there's a fit. Prefer email? <a class="inline" href="mailto:sam@technicalrecruiters.biz">sam@technicalrecruiters.biz</a></p>
-      </div>
-      <div class="forms">
-        <form id="candidate-form" class="lead-form" data-type="Candidate" novalidate>
-          <div class="form-head"><p class="eyebrow">For candidates</p><h3>Explore roles</h3><p class="form-note">Free for candidates, always.</p></div>
-          <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="c-li">LinkedIn URL</label><input id="c-li" name="linkedin" type="url" placeholder="linkedin.com/in/yourname" inputmode="url"></div>
-          <div class="field"><label for="c-int">Roles you're interested in</label>
-            <select id="c-int" name="interest">
-              <option>Founding BizOps / Strategy</option><option>Chief of Staff</option><option>Forward Deployed / Deployment</option><option>Implementation</option><option>GTM / Growth</option><option>Software Engineering</option><option>Not sure yet</option>
-            </select></div>
-          <div class="field"><label for="c-msg">Anything else?</label><textarea id="c-msg" name="message" placeholder="Location, timing, comp range, what a great next step looks like"></textarea></div>
-          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-primary" type="submit">Send</button>
-          <p class="status" role="status" aria-live="polite"></p>
-        </form>
-        <form id="company-form" class="lead-form" data-type="Company" novalidate>
-          <div class="form-head"><p class="eyebrow">For companies</p><h3>Hire with us</h3><p class="form-note">Seed through Series C teams.</p></div>
-          <div class="field"><label for="k-name">Full name</label><input id="k-name" name="name" autocomplete="name" required></div>
-          <div class="field"><label for="k-email">Work email</label><input id="k-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="k-co">Company</label><input id="k-co" name="company" autocomplete="organization"></div>
-          <div class="field"><label for="k-role">Role you're hiring for</label><input id="k-role" name="role_hiring" placeholder="e.g. Founding BizOps, SF"></div>
-          <div class="field"><label for="k-msg">Anything else?</label><textarea id="k-msg" name="message" placeholder="Stage, team size, timeline, comp range"></textarea></div>
-          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn btn-primary" type="submit">Send</button>
-          <p class="status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
+  <section id="placements" class="proof">
+    <div class="block wrap split">
+      <div class="metric"><p class="kicker">Placements</p><p class="number">24 <em>days</em></p><p>From first submissions to an offer</p></div>
+      <blockquote>
+        <p>“Helped us hire strong talent with a few submissions and we ended up sending an offer letter in 24 days.”</p>
+        <footer>Hiring team, Series B YC-backed startup</footer>
+      </blockquote>
+    </div>
+  </section>
+  <section id="about" class="block wrap split">
+    <div class="section-intro">
+      <p class="kicker">About the firm</p><h2>How we work</h2>
+    </div>
+    <div class="about-copy">
+      <p class="big">We give founders and candidates a clear read on fit before the first interview.</p>
+      <p>We speak with every candidate before making an introduction. We’ll talk through what you want to own, where you want to work and what you need to earn.</p>
+      <p>If you’re hiring, we’ll start with a 30-minute call about what the new hire needs to deliver. You’ll get a short list of people we’ve spoken with, along with their strengths and the questions worth exploring.</p>
+      <a class="button dark" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1-F_s8aI-SgJgVVm9vL-GoWoNCXweWznThkTkxh9ZaDxmDvNqA6Y6GyefdulDhYhVtTOB82xdd" target="_blank" rel="noopener"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m5 0h2m-9 3h2"/></svg>Book a hiring call</a>
+    </div>
+  </section>
+  <section class="block wrap split faq" id="faq">
+    <div class="section-intro"><p class="kicker">FAQ</p><h2>Common questions</h2></div>
+    <div class="accordion">
+      <details><summary>Do candidates pay a fee?</summary><div class="answer"><p>No. The company that hires you pays our fee. Working with us is free for candidates.</p></div></details>
+      <details><summary>Where are most of the roles?</summary><div class="answer"><p>Most searches are in the San Francisco Bay Area and New York. We also work with teams in Seattle, Los Angeles and Austin. Remote and international openings are less common.</p></div></details>
+      <details><summary>Which startups do you work with?</summary><div class="answer"><p>We focus on venture-backed AI startups from seed through Series C. Some are making their first hire in a function. Others are growing an established team.</p></div></details>
+      <details><summary>How long does a search take?</summary><div class="answer"><p>Most searches take a few weeks. Timing depends on the role and the interview process. One Series B team made an offer 24 days after our first introductions.</p></div></details>
+    </div>
+  </section>
+  <section class="contact" id="contact">
+    <div class="block wrap">
+      <p class="kicker">Get in touch</p><h2>What’s next for you?</h2>
+      <div class="ctas"><a class="button primary" href="#candidate-form" data-open="candidate"><svg class="icon person" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="3.8"/><path d="M4.6 20v-1.8c0-3.2 2.5-5.1 5.7-5.1h3.4c3.2 0 5.7 1.9 5.7 5.1V20"/></svg>I'm exploring roles</a><a class="button outline" href="#company-form" data-open="company"><svg class="icon bag" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13.5" rx="2.5"/><path d="M8 7V5c0-1 .7-1.8 1.7-1.8h4.6C15.3 3.2 16 4 16 5v2M3 12q9 4 18 0M12 13.5V16"/></svg>I'm hiring</a></div>
+      <a class="mail" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1-F_s8aI-SgJgVVm9vL-GoWoNCXweWznThkTkxh9ZaDxmDvNqA6Y6GyefdulDhYhVtTOB82xdd" target="_blank" rel="noopener"><svg class="icon calendar" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m5 0h2m-9 3h2"/></svg>Book a hiring call</a>
     </div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap"><span>&copy; <span id="yr">2026</span> Technical Recruiters LLC</span><span><a href="/hire/">Hire</a> &middot; <a href="/placements/">Placements</a> &middot; <a href="/about/">About</a> &middot; <a href="https://www.linkedin.com/company/ustechnical-recruiters/" target="_blank" rel="noopener">LinkedIn</a></span></div>
-</footer>
-
-<script>
-(function(){
-  var FORM_ENDPOINT = "https://formsubmit.co/ajax/sam@technicalrecruiters.biz";
-  var APP_ENDPOINT = "https://outbound-recruiting.onrender.com/api/public/website-lead";
-  document.getElementById("yr").textContent = new Date().getFullYear();
-  document.querySelectorAll(".lead-form").forEach(function(form){
-    var status = form.querySelector(".status"), type = form.getAttribute("data-type");
-    form.addEventListener("submit", function(e){
-      e.preventDefault();
-      var name = form.name.value.trim(), email = form.email.value.trim();
-      if(!name || !/^\S+@\S+\.\S+$/.test(email)){
-        status.className = "status err"; status.textContent = "Add your name and a valid email so we can reply."; return;
-      }
-      var payload = { type: type };
-      new FormData(form).forEach(function(v,k){ payload[k] = v; });
-      payload._subject = (type === "Company" ? "[Website] COMPANY inquiry: " : "[Website] Candidate inquiry: ") + name;
-      payload._autoresponse = type === "Company" ? "Thanks for reaching out to Technical Recruiters! We got your note about the role and will reply within one business day. Sam Kwak, sam@technicalrecruiters.biz" : "Thanks for reaching out to Technical Recruiters! We review every submission and will be in touch if there is a fit. Sam Kwak, sam@technicalrecruiters.biz";
-      payload._template = "table";
-      var btn = form.querySelector("button"); btn.disabled = true; btn.textContent = "Sending...";
-      var ctrl = window.AbortController ? new AbortController() : null, tmr = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : 0;
-      fetch(APP_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined})
-        .then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
-        .then(function(j){ clearTimeout(tmr); if (j && j.autoReplied) delete payload._autoresponse;
-          return fetch(FORM_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body: JSON.stringify(payload)}); })
-        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-        .then(function(){ form.reset(); status.className = "status ok"; status.textContent = "Sent. We'll be in touch if there's a fit."; })
-        .catch(function(){ status.className = "status err"; status.textContent = "That didn't go through. Email sam@technicalrecruiters.biz instead."; })
-        .finally(function(){ btn.disabled = false; btn.textContent = "Send"; });
-    });
-  });
-})();
-</script>
+<footer class="bottom"><div class="wrap">
+  <a class="brand" aria-label="Technical Recruiters home" href="#top"><svg class="mark" viewBox="256 315 494 545" aria-hidden="true"><path fill="currentColor" d="M508 315H750V557H628V436H508Z"/><path fill="#CE6F67" d="M332 436H508V557H256Z"/><path fill="#CE6F67" d="M508 557H628V793L508 860Z"/></svg>Technical Recruiters</a>
+  <span>© 2026 Technical Recruiters LLC</span>
+  <div><a href="#roles">Roles</a><a href="#faq">FAQ</a><a href="https://www.linkedin.com/company/ustechnical-recruiters/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></footer>
+<dialog id="intake" aria-labelledby="modal-title">
+  <div class="dialog-top"><p class="kicker" id="audience">For candidates</p><button class="dismiss" type="button" aria-label="Close"><svg class="icon close" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <h2 id="modal-title">Explore roles</h2>
+  <p class="form-intro" id="context"></p>
+  <form id="candidate-form" data-type="Candidate">
+    <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" maxlength="180" required></label>
+    <label>LinkedIn profile<input name="linkedin" inputmode="url" placeholder="linkedin.com/in/yourname" maxlength="350"></label>
+    <label>Role of interest<span class="select"><select name="interest">
+      <option>Founding BizOps / Strategy</option><option>Chief of Staff</option><option>Forward Deployed / Deployment</option><option>Implementation</option><option>GTM / Growth</option><option>Software Engineering</option><option selected>Not sure yet</option>
+    </select></span></label>
+    <label class="wide">What have you built or led? <small>Optional with LinkedIn</small><textarea name="background" rows="3" maxlength="1500" placeholder="Your experience, skills and one recent project"></textarea></label>
+    <label>Where can you work?<input name="locations" maxlength="180" placeholder="Cities, remote or relocation"></label>
+    <label>Need US work sponsorship?<span class="select"><select name="sponsorship">
+      <option value="">Prefer to discuss</option><option value="No sponsorship needed now or in future">No, now or in the future</option><option value="New sponsorship needed now or in future">Yes, now or in the future</option><option value="Transfer needed">Visa transfer only</option><option value="Outside the US">Outside the US</option>
+    </select></span></label>
+    <label class="wide">What matters in your next role? <small>Optional</small><textarea name="message" rows="2" maxlength="1850" placeholder="Team, compensation, work setup or timing"></textarea></label>
+    <div class="wide submit"></div>
+  </form>
+  <form id="company-form" data-type="Company" hidden>
+    <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>Work email<input name="email" type="email" autocomplete="email" required maxlength="180"></label>
+    <label>Company<input name="company" autocomplete="organization" maxlength="180" required></label>
+    <label>Role you’re hiring for<input name="role_hiring" placeholder="e.g. Founding BizOps" required maxlength="180"></label>
+    <label class="wide">What should we know? <small>Optional</small><textarea name="message" rows="3" maxlength="3000" placeholder="Stage, location, timeline and compensation"></textarea></label>
+    <div class="wide submit"></div>
+    <a class="wide book" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1-F_s8aI-SgJgVVm9vL-GoWoNCXweWznThkTkxh9ZaDxmDvNqA6Y6GyefdulDhYhVtTOB82xdd" target="_blank" rel="noopener">Book a 30-minute hiring call</a>
+  </form>
+</dialog>
+<template id="submit-controls">
+  <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button type="submit" class="button primary">Send inquiry</button>
+  <p class="status" role="status" aria-live="polite"></p>
+</template>
+<script src="assets/tr-3d-v1/site.js"></script>
+<script src="assets/tr-3d-v1/talent.js"></script>
 </body>
 </html>
