@@ -1,5 +1,5 @@
-@font-face{font-family:Bricolage;src:url(bricolage.ttf) format('truetype');font-weight:200 800;font-display:swap}
-@font-face{font-family:Schibsted;src:url(schibsted.ttf) format('truetype');font-weight:400 900;font-display:swap}
+@font-face{font-family:Bricolage;src:url(bricolage.woff2) format('woff2'),url(bricolage.ttf) format('truetype');font-weight:200 800;font-display:swap}
+@font-face{font-family:Schibsted;src:url(schibsted.woff2) format('woff2'),url(schibsted.ttf) format('truetype');font-weight:400 900;font-display:swap}
 :root{
   --bg:#fbfaf8;--ink:#1c1b1a;--muted:#615e5b;--hair:#e2dfdb;
   --coral:#d84937;--active:#be3b2d;--salmon:#e85e4b;--pink:#f8ebe6;
@@ -251,3 +251,7 @@ dialog{overflow-y:auto}
 @media(max-width:940px){.navlinks{max-height:calc(100dvh - var(--header));overflow-y:auto}}
 @media(max-width:530px){dialog .dismiss{min-height:44px;min-width:44px}.status{overflow-wrap:anywhere}}
 @media(max-width:360px){.ctas{flex-direction:column;align-items:stretch}.ctas .button{width:100%}.wrap{max-width:calc(100% - 30px)}}
+
+.book:hover{color:var(--active)}
+.metric>p:last-child{max-width:33ch;line-height:1.6}
+@media(max-width:405px){.ctas .button{padding-inline:11px;font-size:.875rem;gap:6px}}

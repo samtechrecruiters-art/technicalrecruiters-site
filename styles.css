@@ -1,10 +1,12 @@
+@font-face{font-family:'Bricolage Grotesque';src:url(/assets/tr-3d-v1/bricolage.woff2) format('woff2'),url(/assets/tr-3d-v1/bricolage.ttf) format('truetype');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Schibsted Grotesk';src:url(/assets/tr-3d-v1/schibsted.woff2) format('woff2'),url(/assets/tr-3d-v1/schibsted.ttf) format('truetype');font-weight:400 900;font-display:swap}
 /* Layout: one 1120px column; split hero (thesis left, live "seats" board right); quiet sections; one bold accent moment in the hero board */
 :root{
   --bg:#F7F5F4; --surface:#FFFFFF; --ink:#0A0A0A; --muted:#5E5856; --line:#E6E0DE;
   --accent:#B4514A; --accent-ink:#FFFFFF; --accent-soft:#FBEAE8; --signal:#0E9F6E; --brand:#CE6F67;
   --display:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   --body:"Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --mono:ui-monospace, Menlo, Consolas, monospace;
   --r:10px; color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -177,3 +179,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .people{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,48px);align-items:start}
 .avatar{width:120px;height:120px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font:700 40px var(--display);color:var(--accent)}
 @media (max-width:640px){.people{grid-template-columns:1fr}}
+
+.page-hero,.article,.prose,.side,.card,.grid3,.path,.step{min-width:0;overflow-wrap:anywhere}
+.steps{align-items:start}
+.nav .btn{flex-shrink:0}
+@media(max-width:860px){.nav ul{display:none}}
+@media(max-width:430px){.nav{gap:8px}.brand{font-size:15px;gap:6px}.brand .mark{width:23px}.nav .btn{font-size:13px;padding-inline:11px}}
+@media(max-width:360px){.brand{max-width:134px}}

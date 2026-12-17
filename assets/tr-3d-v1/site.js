@@ -12,16 +12,21 @@ document.addEventListener('keydown',event=>{
 });
 const intake=document.getElementById('intake'),candidate=document.getElementById('candidate-form'),company=document.getElementById('company-form');
 const modalTitle=intake.querySelector('h2'),audience=document.getElementById('audience'),context=document.getElementById('context');
-let opener;
-function showInquiry(link){
+let opener, inquiryPage='/';
+function showInquiry(link, page='/', role=''){
   const isCandidate=link.dataset.open==='candidate';
   opener=menu.contains(link)&&toggle.offsetWidth?toggle:link;
   candidate.hidden=!isCandidate;company.hidden=isCandidate;
   audience.textContent=isCandidate?'For candidates':'For companies';
-  modalTitle.textContent=isCandidate?'Explore roles':'Hire with us';
-  context.textContent=isCandidate?'Share your LinkedIn profile or a short summary. We’ll compare your experience with open roles and email you the result. It’s free.':'Tell us about your team and the person you’re looking for.';
+  modalTitle.textContent=isCandidate?'Explore roles':'Start a search';
+  context.textContent=isCandidate?'Share your LinkedIn profile or a short summary. We’ll compare your experience with open roles and email you the result. It’s free.':'A working title is enough to start. Tell us what the hire needs to accomplish and we’ll follow up by email.';
   if(link.hasAttribute('data-role'))candidate.elements.interest.selectedIndex=Number(link.dataset.role);
-  if(link.dataset.hire)company.elements.role_hiring.value=link.dataset.hire;
+  if(!isCandidate){
+    inquiryPage=page;
+    const field=company.elements.role_hiring;
+    if(link.dataset.hire)field.value=link.dataset.hire;
+    else if(role&&!field.value.trim())field.value=role;
+  }
   intake.showModal();intake.scrollTop=0;
 }
 for(let link of document.querySelectorAll('[data-open]')) {
@@ -37,11 +42,26 @@ intake.addEventListener('click',event=>{
   if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)intake.close();
 });
 intake.addEventListener('close',()=>opener?.focus({preventScroll:true}));
+// Only known internal pages can set the source. Never send raw URL parameters.
+const inquiryRoutes=new Map([
+  ['hire', ['/hire/']],
+  ['placements', ['/placements/']],
+  ['about', ['/about/']],
+  ['forward-deployed-engineers', ['/hire/forward-deployed-engineers/', 'Forward Deployed Engineer']],
+  ['founding-bizops', ['/hire/founding-bizops/', 'Founding BizOps']],
+  ['chief-of-staff', ['/hire/chief-of-staff/', 'Chief of Staff']],
+  ['implementation-and-solutions', ['/hire/implementation-and-solutions/', 'Implementation & Solutions']],
+  ['gtm-and-growth', ['/hire/gtm-and-growth/', 'GTM & Growth']],
+  ['software-engineers', ['/hire/software-engineers/', 'Software Engineer']]
+]);
 function hashDialog(){
-  const hash=location.hash==='#candidates'?'#candidate-form':location.hash;
-  if(hash==='#candidate-form'||hash==='#company-form'){
-    const link=document.querySelector('a[href="'+hash+'"]');
-    if(link&&!intake.open)showInquiry(link);
+  if(intake.open)return;
+  const hash=location.hash;
+  if(hash==='#candidates'||hash==='#candidate-form'){
+    showInquiry(document.querySelector('.pitch [data-open="candidate"]'));
+  }else if(hash==='#company-form'||hash.startsWith('#company-form/')){
+    const route=inquiryRoutes.get(hash.slice('#company-form/'.length))||['/'];
+    showInquiry(document.querySelector('.pitch [data-open="company"]'),...route);
   }
 }
 hashDialog();
@@ -95,7 +115,9 @@ for(let form of [candidate,company]){
     try{
       let app,notice;
       if(employer){
-        app=await saveLead(payload);
+        payload.inquiry_page=inquiryPage;
+        const message=[payload.message,'Inquiry page: '+inquiryPage].filter(Boolean).join(' | ');
+        app=await saveLead({...payload,message});
         if(!app?.autoReplied)payload._autoresponse='Thanks for reaching out to Technical Recruiters! We got your note about the role and will reply within one business day.';
         notice=await notify(payload);
       }else{
