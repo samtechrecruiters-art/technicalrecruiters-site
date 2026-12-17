@@ -2,7 +2,8 @@
 """Static page generator for technicalrecruiters.biz inner pages.
 Run: python3 build/build.py  (from the site root). Writes clean-URL folders."""
 import json, html, os
-from content import ROLES, ABOUT, PLACEMENTS_PAGE
+from pathlib import Path
+from content import ROLES, ABOUT, PLACEMENTS_PAGE, COMPANY_QUESTIONS
 
 SITE = "https://technicalrecruiters.biz"
 # Change the relevant date only when the page receives a substantive update.
@@ -11,13 +12,28 @@ LAST_MODIFIED = {
     "/placements/": "2026-12-17", "/about/": "2026-12-17",
     **{f"/hire/{r['slug']}/": r["updated"] for r in ROLES}
 }
+MARKETS = ["San Francisco","New York","Seattle","Los Angeles","Austin"]
+PROFILE = ("Technical Recruiters is a founder-led recruiting agency for seed to Series C AI startups. "
+           "Most searches are in San Francisco and New York. The hiring company pays the fee. Candidates never pay.")
 AGENCY = {"@type":"EmploymentAgency","@id":f"{SITE}/#agency",
           "name":"Technical Recruiters","legalName":"Technical Recruiters LLC","url":f"{SITE}/",
+          "areaServed":MARKETS, "description":PROFILE, "logo":f"{SITE}/favicon.svg",
+          "contactPoint":{"@type":"ContactPoint","contactType":"Employer inquiries","url":f"{SITE}/#company-form"},
           "sameAs":["https://www.linkedin.com/company/ustechnical-recruiters/"]}
 
 LOGO = '<svg class="mark" viewBox="256 315 494 545" aria-hidden="true"><path fill="currentColor" d="M508 315H750V557H628V436H508Z"/><path fill="#CE6F67" d="M332 436H508V557H256Z"/><path fill="#CE6F67" d="M508 557H628V793L508 860Z"/></svg>'
 
 def esc(s): return html.escape(s, quote=True)
+
+def service(r):
+    url = f"{SITE}/hire/{r['slug']}/"
+    return {"@type":"Service", "@id":url+"#service", "url":url, "name":r["service"],
+            "serviceType":r["service"], "description":r["lede"],
+            "areaServed":MARKETS, "provider":{"@id":AGENCY["@id"]}}
+
+def catalog():
+    return {"@type":"OfferCatalog","@id":f"{SITE}/hire/#services","name":"Startup recruiting services",
+            "itemListElement":[{"@type":"Offer","itemOffered":service(r)} for r in ROLES]}
 
 def head(title, desc, path, schema_blocks, og_type="article"):
     url = f"{SITE}{path}"
@@ -41,7 +57,9 @@ def head(title, desc, path, schema_blocks, og_type="article"):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#F7F5F4">
 <link rel="preload" href="/assets/tr-3d-v1/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="describedby" href="/llms.txt" type="text/plain">
+<script defer src="/assets/tr-3d-v1/referral.js?v=1"></script>
 <script>
 try {{
   const theme=localStorage.getItem('technical-recruiters.theme');
@@ -128,13 +146,15 @@ def build_role(r):
     path = f"/hire/{r['slug']}/"
     c_html, c_ld = crumbs([("Home","/"),("Hire",f"/hire/"),(r["nav"],path)])
     f_html, f_ld = faq_block(r["faq"])
+    question, answer = r["decision"]
+    prompt, evidence = r["interview"]
+    related, label = r["related"]
+    service_ld = {"@context":"https://schema.org", **service(r), "provider":AGENCY}
     article_ld = {"@context":"https://schema.org","@type":"Article","headline":r["h1_plain"],
         "description":r["desc"],"datePublished":"2026-10-06","dateModified":r["updated"],
-        "author":AGENCY, "publisher":AGENCY,
+        "author":{"@id":AGENCY["@id"]}, "publisher":{"@id":AGENCY["@id"]},
+        "about":{"@id":service_ld["@id"]}, "url":f"{SITE}{path}",
         "mainEntityOfPage":f"{SITE}{path}"}
-    service_ld = {"@context":"https://schema.org","@type":"Service","serviceType":r["service"],
-        "provider":AGENCY,
-        "areaServed":["San Francisco","New York","Seattle","Los Angeles","Austin"],"url":f"{SITE}{path}"}
     body = head(r["title"], r["desc"], path, [article_ld, service_ld, f_ld, c_ld])
     body += f'''
 <div class="wrap page-hero">
@@ -146,6 +166,14 @@ def build_role(r):
 </div>
 <section style="padding-top:0"><div class="wrap article">
   <article class="prose">
+    <h2 id="role-fit">{esc(question)}</h2>
+    <p>{esc(answer)}</p>
+    <p><a class="inline" href="/hire/{related}/">{esc(label)}</a></p>
+    <section class="screening" aria-labelledby="interview-question">
+      <h3 id="interview-question">A question to ask in the first interview</h3>
+      <blockquote>“{esc(prompt)}”</blockquote>
+      <p>{esc(evidence)}</p>
+    </section>
     {prose(r["body"])}
     <h2>Common questions</h2>
     {f_html}
@@ -166,13 +194,15 @@ def build_hire_index():
     cards = "".join(f'''<a class="path" href="/hire/{r["slug"]}/" style="text-decoration:none">
       <p class="eyebrow">{esc(r["eyebrow"])}</p><h3>{esc(r["nav"])}</h3><p style="color:var(--muted)">{esc(r["card"])}</p>
       <span class="inline" style="color:var(--accent);font-weight:600">Read the hiring guide</span></a>''' for r in ROLES)
-    ld = {"@context":"https://schema.org","@type":"CollectionPage","name":"Hire with Technical Recruiters","url":f"{SITE}{path}",
+    f_html, f_ld = faq_block(COMPANY_QUESTIONS)
+    ld = {"@context":"https://schema.org","@type":"CollectionPage",
+          "publisher":AGENCY,"mainEntity":catalog(),"name":"Hire with Technical Recruiters","url":f"{SITE}{path}",
           "hasPart":[{"@type":"WebPage","name":r["nav"],"url":f"{SITE}/hire/{r['slug']}/"} for r in ROLES]}
     body = head("Recruiting Services for AI Startups | Technical Recruiters",
-                "Find a recruiting partner for your AI startup in San Francisco or New York. Explore six hiring guides and start an engineering, operations or GTM search.", path, [ld, c_ld], "website")
+                "Find a recruiting partner for your AI startup in San Francisco or New York. Explore six hiring guides and start an engineering, operations or GTM search.", path, [ld, f_ld, c_ld], "website")
     body += f'''
 <div class="wrap page-hero">{c_html}<p class="eyebrow">For companies</p><h1>Recruiting services for <em>AI startups.</em></h1>
-<p class="lede">Hiring your first engineer, taking a product into production with customers or building a sales team? We help founders and hiring teams at seed to Series C startups find people who have done that work before.</p>
+<p class="lede">Technical Recruiters helps seed to Series C AI startups hire engineers, deployment specialists, business operators and early sales teams. We work primarily with founders and hiring managers in San Francisco and New York.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="/#company-form">Start a search</a><a class="btn btn-ghost" href="/placements/">See a placement</a></div></div>
 <section style="padding-top:0"><div class="wrap">
   <div class="sec-head"><h2>How a search works</h2></div>
@@ -184,13 +214,34 @@ def build_hire_index():
 </div></section>
 <section style="padding-top:0"><div class="wrap">
   <div class="sec-head"><h2>Hiring guides by role</h2><p class="lede">Use these guides to decide who to hire, what to look for and which questions to ask.</p></div>
-  <div class="grid3">{cards}</div>
+  <div class="grid3" id="services">{cards}</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2 id="compare-roles">Which role should you hire first?</h2>
+    <p>Start with the work your team keeps postponing. The examples below can help you choose a job title and write a brief.</p>
+  </div>
+  <dl class="role-choices">
+    <div><dt>Customers have signed, but the product isn’t live.</dt>
+      <dd>Hire a <a class="inline" href="/hire/forward-deployed-engineers/">forward deployed engineer</a> if each launch needs new production code. Choose an <a class="inline" href="/hire/implementation-and-solutions/">implementation lead</a> if the software works and the delay is in coordination, training or approvals.</dd></div>
+    <div><dt>The founder is still running every planning meeting.</dt>
+      <dd>A <a class="inline" href="/hire/chief-of-staff/">Chief of Staff</a> can drive decisions across teams on the founder’s behalf. A <a class="inline" href="/hire/founding-bizops/">founding BizOps lead</a> can own a recurring business process such as forecasting or capacity planning.</dd></div>
+    <div><dt>The first customers are asking for different things.</dt>
+      <dd>A <a class="inline" href="/hire/software-engineers/">founding engineer</a> can identify a shared need and build it into the core product. A <a class="inline" href="/hire/forward-deployed-engineers/">forward deployed engineer</a> can adapt the product to each customer’s environment.</dd></div>
+    <div><dt>Sales depend on the founder.</dt>
+      <dd>Choose a <a class="inline" href="/hire/gtm-and-growth/">founding account executive</a> to take qualified deals through close. If buyers stall on technical validation, a <a class="inline" href="/hire/implementation-and-solutions/">solutions engineer</a> can run evaluations alongside the founder.</dd></div>
+  </dl>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
   <div class="sec-head"><h2>Hiring in San Francisco and New York</h2>
     <p>Most of our searches are in the Bay Area and New York City. A role based in downtown San Francisco with three days in the office draws a different group of candidates from one that requires daily travel to the South Bay. In New York, regular trips to customer sites can matter as much as the commute to your office.</p>
     <p>Share your office location, in-person schedule, travel expectations and whether you’ll consider relocation. We’ll use those details when we speak with candidates.</p>
   </div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>Questions from hiring teams</h2></div>
+  {f_html}
+</div></section>
+<section style="padding-top:0"><div class="wrap">
   <div class="cta-band"><div><h2>Who do you need to hire?</h2><p>Send a working title and the first problem you want this person to solve.</p></div><a class="btn" href="/#company-form">Share a role</a></div>
 </div></section>
 ''' + FOOT
@@ -199,7 +250,8 @@ def build_hire_index():
 def build_about():
     path = "/about/"
     c_html, c_ld = crumbs([("Home","/"),("About",path)])
-    org = {"@context":"https://schema.org", **AGENCY}
+    org = {"@context":"https://schema.org","@type":"AboutPage","name":ABOUT["title"],
+           "url":f"{SITE}{path}","mainEntity":AGENCY}
     body = head(ABOUT["title"], ABOUT["desc"], path, [org, c_ld], "website")
     body += f'''
 <div class="wrap page-hero">{c_html}<p class="eyebrow">About</p><h1>{ABOUT["h1"]}</h1><p class="lede">{ABOUT["lede"]}</p></div>
@@ -208,7 +260,7 @@ def build_about():
     {prose(ABOUT["intro"])}
     {prose(ABOUT["body"])}
   </article>
-  <aside class="side"><div class="card"><p class="eyebrow">Work with us</p><h3>Companies</h3><p>Tell us who you’re hiring and what they’ll work on.</p><a class="btn btn-primary" href="/#company-form">Share the role</a><h3 style="margin-top:8px">Candidates</h3><p>Share your background and we will reply if there is a fit. Always free.</p><a class="btn btn-ghost" href="/#candidate-form">Share your background</a></div>
+  <aside class="side"><div class="card"><p class="eyebrow">Work with us</p><h3>Companies</h3><p>Tell us who you’re hiring and what they’ll work on.</p><a class="btn btn-primary" href="/#company-form">Share the role</a><h3 style="margin-top:8px">Candidates</h3><p>Share your background and we’ll follow up by email. Candidates never pay.</p><a class="btn btn-ghost" href="/#candidate-form">Share your background</a></div>
   <div class="card"><a class="inline" href="https://www.linkedin.com/company/ustechnical-recruiters/" target="_blank" rel="noopener">Technical Recruiters on LinkedIn</a></div></aside>
 </div></section>
 ''' + FOOT
@@ -225,7 +277,7 @@ def build_placements():
     stat_html = "".join(f'<div><b>{esc(str(s["value"]))}</b><span>{esc(s["label"])}</span></div>' for s in stats)
     cards = "".join(f'''<div class="placement"><div class="meta">{"".join("<span>"+esc(x)+"</span>" for x in [p.get("company",""),p["stage"],p.get("city",""),p.get("closed","")] if x)}</div>
       <h3>{esc(p["role"])}</h3><p>{esc(p["summary"])}</p>{time_html(p)}</div>''' for p in items)
-    ld = {"@context":"https://schema.org","@type":"WebPage","name":"Placements","url":f"{SITE}{path}","description":PLACEMENTS_PAGE["desc"]}
+    ld = {"@context":"https://schema.org","@type":"WebPage","name":"Placements","publisher":AGENCY,"url":f"{SITE}{path}","description":PLACEMENTS_PAGE["desc"]}
     body = head(PLACEMENTS_PAGE["title"], PLACEMENTS_PAGE["desc"], path, [ld, c_ld], "website")
     body += f'''
 <div class="wrap page-hero">{c_html}<p class="eyebrow">Placements</p><h1>{PLACEMENTS_PAGE["h1"]}</h1><p class="lede">{PLACEMENTS_PAGE["lede"]}</p></div>
@@ -247,6 +299,22 @@ def build_sitemap():
     xml += '</urlset>\n'
     open("sitemap.xml","w").write(xml); print("wrote sitemap.xml", len(urls), "urls")
 
+def build_directory():
+    # Canonical, human-readable pages stay the single source of detailed answers.
+    lines = ["# Technical Recruiters", "", "> "+PROFILE, "",
+             "## For employers", "",
+             f"- [Technical Recruiters]({SITE}/) Recruiting specialties, approach and common questions.",
+             f"- [Start a search]({SITE}/hire/) Compare roles and share the first project you need someone to own.",
+             f"- [Placement example]({SITE}/placements/) One Series B client sent an offer letter 24 days after introductions.",
+             f"- [About the firm]({SITE}/about/) Our process, specialties and locations.",
+             "", "## Hiring guides", ""]
+    for r in ROLES:
+        lines.append(f"- [{r['category']}]({SITE}/hire/{r['slug']}/) {r['decision'][0]}")
+    lines.extend(["","## Contact","",
+                  f"- [Employer inquiry]({SITE}/#company-form) Share the role, company and hiring priorities.",
+                  f"- [Candidate inquiry]({SITE}/#candidate-form) Share your background. The hiring guides cover recruiting services."])
+    Path("llms.txt").write_text("\n".join(lines)+"\n", encoding="utf-8")
+
 if __name__ == "__main__":
     for r in ROLES: build_role(r)
-    build_hire_index(); build_about(); build_placements(); build_sitemap()
+    build_hire_index(); build_about(); build_placements(); build_sitemap(); build_directory()

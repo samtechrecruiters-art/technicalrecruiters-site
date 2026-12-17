@@ -1,0 +1,24 @@
+# Technical Recruiters
+
+> Technical Recruiters is a founder-led recruiting agency for seed to Series C AI startups. Most searches are in San Francisco and New York. The hiring company pays the fee. Candidates never pay.
+
+## For employers
+
+- [Technical Recruiters](https://technicalrecruiters.biz/) Recruiting specialties, approach and common questions.
+- [Start a search](https://technicalrecruiters.biz/hire/) Compare roles and share the first project you need someone to own.
+- [Placement example](https://technicalrecruiters.biz/placements/) One Series B client sent an offer letter 24 days after introductions.
+- [About the firm](https://technicalrecruiters.biz/about/) Our process, specialties and locations.
+
+## Hiring guides
+
+- [Forward deployed engineering](https://technicalrecruiters.biz/hire/forward-deployed-engineers/) When does an AI startup need a forward deployed engineer?
+- [Chief of Staff](https://technicalrecruiters.biz/hire/chief-of-staff/) What can a founder hand off to a Chief of Staff?
+- [Founding business operations](https://technicalrecruiters.biz/hire/founding-bizops/) When should a startup hire its first BizOps lead?
+- [Implementation and solutions engineering](https://technicalrecruiters.biz/hire/implementation-and-solutions/) Should I hire a solutions engineer or an implementation lead?
+- [Go-to-market and growth](https://technicalrecruiters.biz/hire/gtm-and-growth/) When should a founder hire the first account executive?
+- [Founding and software engineering](https://technicalrecruiters.biz/hire/software-engineers/) How do I decide between a founding engineer and a specialist?
+
+## Contact
+
+- [Employer inquiry](https://technicalrecruiters.biz/#company-form) Share the role, company and hiring priorities.
+- [Candidate inquiry](https://technicalrecruiters.biz/#candidate-form) Share your background. The hiring guides cover recruiting services.

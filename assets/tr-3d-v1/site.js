@@ -116,7 +116,9 @@ for(let form of [candidate,company]){
       let app,notice;
       if(employer){
         payload.inquiry_page=inquiryPage;
-        const message=[payload.message,'Inquiry page: '+inquiryPage].filter(Boolean).join(' | ');
+        const source=typeof window.recruitingReferral==='function'?window.recruitingReferral():'';
+        if(source)payload.referral_source=source;
+        const message=[payload.message,'Inquiry page: '+inquiryPage,source&&'Referral: '+source].filter(Boolean).join(' | ');
         app=await saveLead({...payload,message});
         if(!app?.autoReplied)payload._autoresponse='Thanks for reaching out to Technical Recruiters! We got your note about the role and will reply within one business day.';
         notice=await notify(payload);

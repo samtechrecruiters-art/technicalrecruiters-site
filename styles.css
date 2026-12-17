@@ -186,3 +186,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){.nav ul{display:none}}
 @media(max-width:430px){.nav{gap:8px}.brand{font-size:15px;gap:6px}.brand .mark{width:23px}.nav .btn{font-size:13px;padding-inline:11px}}
 @media(max-width:360px){.brand{max-width:134px}}
+
+/* Role comparisons and interview examples */
+.role-choices{margin:0;max-width:930px}
+.role-choices>div{display:grid;grid-template-columns:1fr 1.7fr;gap:clamp(24px,4vw,64px);border-top:1px solid var(--line);padding:24px 0}
+.role-choices dt{font:650 clamp(19px,2vw,23px)/1.25 var(--display);letter-spacing:-.015em}
+.role-choices dd{margin:0;color:var(--muted);font-size:17px}
+.role-choices a,.prose a{text-underline-offset:3px}
+.screening{padding:clamp(18px,3vw,30px);border-left:4px solid var(--accent);background:var(--surface);border-radius:var(--r);display:grid;gap:12px}
+.screening h3{margin:0;font:600 14px/1.5 var(--body);color:var(--accent)}
+.screening blockquote{margin:0;font:600 clamp(21px,2vw,25px)/1.32 var(--display);letter-spacing:-.02em}
+#compare-roles,#services,#role-fit,#interview-question{scroll-margin-top:90px}
+@media(max-width:700px){.role-choices>div{grid-template-columns:1fr;gap:10px}}

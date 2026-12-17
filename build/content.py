@@ -11,8 +11,12 @@ ROLES = [
  "desc": "Hire forward deployed engineers and deployment strategists for enterprise AI. We screen for customer ownership, production code and delivery experience.",
  "h1": "Hire <em>forward deployed engineers.</em>",
  "h1_plain": "Hire forward deployed engineers.",
- "lede": "When an enterprise pilot stalls, do you need someone who can write the integration or someone who can get five teams to agree on a rollout? We recruit forward deployed engineers and deployment strategists for both kinds of work.",
+ "lede": "Technical Recruiters helps AI startups hire forward deployed engineers (FDEs) and deployment strategists. We ask candidates to trace a customer rollout from the first technical blocker to production use.",
  "card": "FDEs, deployment strategists and forward deployed PMs for enterprise AI products.",
+ "category": "Forward deployed engineering",
+ "decision": ["When does an AI startup need a forward deployed engineer?", "Hire an FDE when each customer needs new production code and your product engineers are spending much of their week on deployments. If the integration already works and the delays come from training or approvals, an implementation lead may be a better fit."],
+ "interview": ["Which part of your last customer integration did you write, and what happened the first time it failed in production?", "Listen for the data involved, a specific debugging decision and how the candidate verified that the customer could use the fix."],
+ "related": ["implementation-and-solutions", "Compare implementation and solutions roles"],
  "body": [
   ("h2","What a forward deployed engineer actually does"),
   ("p","The title came out of Palantir, and most AI startups now use it for the person who embeds with a customer, understands their data and workflows, and makes the product work in that environment. Day to day that means scoping the deployment, writing integration code and configuration, running workshops with the customer's team, feeding what they learn back to product, and owning the outcome until the customer is live and getting value."),
@@ -72,10 +76,14 @@ ROLES = [
  "desc": "Hire a Chief of Staff for your startup. We help founders in San Francisco and New York find operators who can make decisions and lead cross-functional work.",
  "h1": "Hire a <em>Chief of Staff</em> for your startup.",
  "h1_plain": "Hire a Chief of Staff for your startup.",
- "lede": "Which decisions still land on your desk every week? We help founders define what to hand over and find a Chief of Staff who has handled similar decisions, from planning a fundraise to launching a new product.",
+ "lede": "Technical Recruiters helps startup founders hire Chiefs of Staff who can lead work across teams. We ask what decisions candidates made themselves and how they got other leaders to act on them.",
  "card": "Operators who can take a founder’s priorities from a decision to a finished project.",
+ "category": "Chief of Staff",
+ "decision": ["What can a founder hand off to a Chief of Staff?", "Give the Chief of Staff a decision that requires input from several teams. For a launch, that could mean weighing a customer deadline against engineering risk, recommending a date and getting each team to commit to its part."],
+ "interview": ["Tell me about a recommendation your CEO initially disagreed with. What changed the final decision?", "Look for a clear description of the options, how the candidate handled disagreement and who was accountable once the decision was made."],
+ "related": ["founding-bizops", "Compare a founding BizOps hire"],
  "body": [
-  ("h2","What the role is, and what it is not"),
+  ("h2","What a startup Chief of Staff owns"),
   ("p","A startup Chief of Staff owns the founder's highest-leverage unowned problems. In practice that is some mix of running the operating cadence (planning, weekly metrics, board prep), driving cross-functional projects nobody else has the bandwidth for, and acting as a thinking partner on decisions. The best ones are judged on outcomes the founder would otherwise have had to deliver personally."),
   ("p","It is not an executive assistant role, and it is not a permanent position for most people. Strong Chiefs of Staff typically rotate into a line role (operations, product, a GM seat) after 18 to 36 months. Saying this out loud in the job description attracts better candidates, not worse ones."),
   ("callout","Before you open the search, write down the three problems this person will own in their first six months. If you cannot, you are not ready to hire a Chief of Staff; you may need an operations lead or an EA instead."),
@@ -124,8 +132,12 @@ ROLES = [
  "desc": "Hire your first business operations lead. We recruit founding BizOps and strategy operators who can build reporting, planning and operating systems for AI startups.",
  "h1": "Hire your first <em>BizOps lead.</em>",
  "h1_plain": "Hire your first BizOps lead.",
- "lede": "When you spend every Monday rebuilding the forecast, it might be time for a first operations hire. We recruit business operations and strategy leads who can turn that spreadsheet into a process your team can run.",
+ "lede": "Technical Recruiters helps AI startups hire their first business operations (BizOps) or strategy lead. We look for people who can turn a question about the business into a decision the team can repeat.",
  "card": "First strategy and operations hires who set up metrics, planning and the systems a company runs on.",
+ "category": "Founding business operations",
+ "decision": ["When should a startup hire its first BizOps lead?", "Consider a founding BizOps hire when teams keep debating the same numbers or the founder rebuilds the operating plan by hand each week. A useful first assignment is to agree on one definition of an active customer and use it to set onboarding priorities."],
+ "interview": ["Which decision changed after you built a forecast, and what did you do when the forecast was wrong?", "A strong answer names the assumption that failed, who changed course and how the next forecast improved."],
+ "related": ["chief-of-staff", "Compare a Chief of Staff hire"],
  "body": [
   ("h2","What a founding BizOps hire owns"),
   ("p","At seed through Series B, BizOps is the generalist who takes whatever is most broken or most important and fixes it. In the first year that usually means standing up the metrics stack and a weekly business review, building the financial model and hiring plan, running pricing and packaging work, owning vendor and tooling decisions, and taking the lead on one or two strategic projects such as a new market or a partnership."),
@@ -163,7 +175,7 @@ ROLES = [
   ("How much experience should a founding BizOps hire have?","Usually two to six years. Enough to have owned real projects end to end, not so much that they expect a team on day one. Judgment and ownership matter more than the year count."),
   ("Should founding BizOps report to the CEO or the COO?","At seed and Series A, almost always the CEO. The role depends on access to decisions and context. Once there is a COO or CFO, it typically moves under them."),
   ("Do BizOps candidates need technical skills?","Strong SQL and spreadsheet modeling are the baseline. Comfort with your data tools and the ability to prototype with light scripting is a real advantage at an AI company, but you are not hiring an engineer."),
-  ("How long does a Founding BizOps search take?","Three to five weeks with a tight loop is typical. One Series B client sent an offer letter 24 days after our first submissions."),
+  ("How long does a Founding BizOps search take?","Timing depends on the role, candidate availability and how quickly the hiring team can interview. We agree on the interview steps and decision makers before the search begins."),
  ],
 },
 {
@@ -176,8 +188,12 @@ ROLES = [
  "desc": "Hire implementation leads and solutions engineers for AI software. We look for experience managing complex integrations, onboarding and customer adoption.",
  "h1": "Hire <em>implementation leads</em> and solutions engineers.",
  "h1_plain": "Hire implementation leads and solutions engineers.",
- "lede": "A signed contract still leaves a lot of work. We find people who can map the customer’s systems, manage integrations and take a rollout from kickoff to daily use.",
+ "lede": "Technical Recruiters helps AI companies hire implementation leads and solutions engineers for enterprise deployments. We screen for integration experience, ownership of the rollout and evidence of customer adoption.",
  "card": "Implementation managers, onboarding leads and solutions engineers for complex products.",
+ "category": "Implementation and solutions engineering",
+ "decision": ["Should I hire a solutions engineer or an implementation lead?", "Hire a solutions engineer when technical questions are holding up a purchase. Choose an implementation lead when customers have signed but still need help connecting systems, training users and launching the product."],
+ "interview": ["Walk me through a rollout that slipped. When did you spot the delay, and what did you change?", "Listen for a concrete dependency, the person responsible for resolving it and a way to measure adoption after launch."],
+ "related": ["forward-deployed-engineers", "Compare forward deployed engineering"],
  "body": [
   ("h2","Three roles that get confused"),
   ("ul",[
@@ -229,8 +245,12 @@ ROLES = [
  "desc": "Hire a founding account executive, growth lead or first sales manager. We recruit early go-to-market teams for AI startups in San Francisco and New York.",
  "h1": "Build your first <em>go-to-market team.</em>",
  "h1_plain": "Build your first go-to-market team.",
- "lede": "If qualified buyers are waiting for a demo, you may need a founding account executive. If the hard part is getting the meeting, a growth lead may come first. We recruit for both searches.",
+ "lede": "Technical Recruiters helps AI startups hire founding account executives, growth leads and first sales managers. We look at how candidates found customers, won deals and built a sales process other people could use.",
  "card": "Founding account executives, growth and go-to-market builders for Series A and beyond.",
+ "category": "Go-to-market and growth",
+ "decision": ["When should a founder hire the first account executive?", "A founding account executive makes sense when the founder has won several similar deals and can explain who buys, why they buy and where deals stall. If there are few qualified conversations, first work out which buyers will take a meeting."],
+ "interview": ["Take me from first contact to signature on a deal you sourced yourself. Where did you need help from a founder?", "Look for who identified the buyer, how the candidate handled a specific objection and which steps they repeated on the next deal."],
+ "related": ["implementation-and-solutions", "Explore technical support for sales and onboarding"],
  "body": [
   ("h2","What early GTM hires really do"),
   ("p","A founding account executive at a Series A company is not running a mature pipeline. They are working alongside the founder to figure out which segments buy, what messaging lands, how long cycles really take and what the product is missing. They should close revenue, and they should leave behind a process that the next three sellers can run."),
@@ -280,8 +300,12 @@ ROLES = [
  "desc": "Hire founding, product and AI engineers in San Francisco and New York. We recruit software engineers for seed to Series C startups and screen for stage fit.",
  "h1": "Hire <em>founding engineers</em> and software engineers.",
  "h1_plain": "Hire founding engineers and software engineers.",
- "lede": "We help AI startups hire their first engineers and grow product, infrastructure and applied AI teams. We start by asking what the engineer will own, from the first working prototype to a platform facing real production traffic.",
+ "lede": "Technical Recruiters helps AI startups hire founding, product, infrastructure and applied AI engineers. We screen for what each engineer shipped and how much direction they needed. Your team makes the technical assessment.",
  "card": "Founding, product, platform and applied AI engineers for seed to Series C teams.",
+ "category": "Founding and software engineering",
+ "decision": ["How do I decide between a founding engineer and a specialist?", "Hire a founding engineer if the person will talk to customers, choose what to build and own the first release. Hire a specialist when a specific problem, such as inference cost or database reliability, is limiting a product that customers already use."],
+ "interview": ["Which feature did you cut from an early release, and what evidence would have made you keep it?", "Look for a specific user need, an engineering constraint and a decision the candidate revisited once people started using the product."],
+ "related": ["forward-deployed-engineers", "Compare a customer-facing engineering hire"],
  "body": [
   ("h2","Where we focus"),
   ("ul",[
@@ -313,7 +337,7 @@ ABOUT = {
  "title": "About Our AI Startup Recruiting Firm | Technical Recruiters",
  "desc": "Meet the founder-led recruiting firm helping AI startups in San Francisco and New York hire engineers, operators and go-to-market teams.",
  "h1": "About <em>Technical Recruiters.</em>",
- "lede": "We’re a founder-led recruiting firm for venture-backed AI startups, from seed through Series C.",
+ "lede": "Technical Recruiters is a founder-led recruiting agency for venture-backed AI startups from seed through Series C. We focus on engineering, customer deployments, operations and go-to-market hiring.",
  "intro": [
   ("p","Our founder works directly with hiring teams and speaks with each candidate before an introduction. That gives both sides a chance to ask what the job will actually involve."),
   ("p","A founder hiring for customer deployments, for example, might need an engineer who can write production code, a strategist who can lead a rollout or someone who has done both. We work out which experience matters before we start reaching out."),
@@ -335,3 +359,15 @@ PLACEMENTS_PAGE = {
  "h1": "From first introductions to an <em>offer in 24 days.</em>",
  "lede": "A Series B, YC-backed startup shared what happened after receiving a few targeted introductions.",
 }
+
+# Search decisions shared by the public service directory and the role pages.
+COMPANY_QUESTIONS = [
+ ("What does Technical Recruiters do for AI startups?",
+  "Technical Recruiters works with founders and hiring teams from seed through Series C. We define the role, find candidates, speak with each person and send a shortlist that explains how their experience fits the work. The hiring team runs interviews and makes the final decision."),
+ ("Can you help if we only know the problem we need to solve?",
+  "Yes. Share the result you need in the first 90 days. For example, a stalled customer pilot might call for an engineer to write integration code or an implementation lead to coordinate a rollout. We’ll help you decide what experience to prioritize."),
+ ("What should I send to start a search?",
+  "Use the Start a search form with your work email, company and a working title. A few lines about the first project, office schedule, timing and compensation are helpful. You can start without a finished job description."),
+ ("Who pays the recruiting fee?",
+  "The hiring company pays the recruiting fee. Candidates never pay. Share the role with Technical Recruiters to discuss terms for your search.")
+]
