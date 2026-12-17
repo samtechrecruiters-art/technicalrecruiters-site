@@ -61,7 +61,7 @@ def head(title, desc, path, schema_blocks, og_type="article"):
 <link rel="describedby" href="/llms.txt" type="text/plain">
 <link rel="stylesheet" href="/assets/tr-3d-v1/measurement.css?v=1">
 <script defer src="/assets/tr-3d-v1/referral.js?v=1"></script>
-<script defer src="/assets/tr-3d-v1/measurement.js?v=1"></script>
+<script defer src="/assets/tr-3d-v1/measurement.js?v=2"></script>
 <script>
 try {{
   const theme=localStorage.getItem('technical-recruiters.theme');

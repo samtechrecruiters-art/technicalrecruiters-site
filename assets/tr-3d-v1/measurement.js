@@ -45,15 +45,14 @@
     tag('js', new Date());
     const config = { page_location:canonical, page_referrer:referrer(),
       allow_google_signals:false, allow_ad_personalization_signals:false,
-      cookie_expires:15552000, cookie_update:false, send_page_view:false };
+      cookie_expires:15552000, cookie_update:false, page_title:document.title };
     const ai = source();
     if (ai && !config.page_referrer.startsWith(site + '/')) {
       config.campaign_source = ai.toLowerCase();
       config.campaign_medium = 'referral';
     }
+    // A single config command owns the initial view. History tracking is off in GA4.
     tag('config', id, config);
-    tag('event', 'page_view', {send_to:id, page_location:canonical,
-      page_referrer:config.page_referrer, page_title:document.title});
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'origin';
