@@ -28,6 +28,7 @@ function showInquiry(link, page='/', role=''){
     else if(role&&!field.value.trim())field.value=role;
   }
   intake.showModal();intake.scrollTop=0;
+  try { window.trMeasure?.(isCandidate?'candidate_form_open':'employer_form_open',page); } catch {}
 }
 for(let link of document.querySelectorAll('[data-open]')) {
   link.addEventListener('click',e=>{
@@ -135,6 +136,8 @@ for(let form of [candidate,company]){
         app=await saveLead({...payload,message,notificationSent:String(notice?.success)==='true'});
       }
       if(app?.ok!==true&&String(notice?.success)!=='true')throw new Error('Delivery not confirmed');
+      // Only record a lead after at least one destination confirms delivery.
+      try { window.trMeasure?.(employer?'generate_lead':'candidate_inquiry',employer?inquiryPage:'/'); } catch {}
       form.reset();
       status.textContent=employer?'Thank you. We received your hiring brief.':'Thank you. We received your details and will follow up by email.';
     }catch{

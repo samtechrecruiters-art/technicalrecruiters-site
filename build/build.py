@@ -59,7 +59,9 @@ def head(title, desc, path, schema_blocks, og_type="article"):
 <link rel="preload" href="/assets/tr-3d-v1/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css?v=4">
 <link rel="describedby" href="/llms.txt" type="text/plain">
+<link rel="stylesheet" href="/assets/tr-3d-v1/measurement.css?v=1">
 <script defer src="/assets/tr-3d-v1/referral.js?v=1"></script>
+<script defer src="/assets/tr-3d-v1/measurement.js?v=1"></script>
 <script>
 try {{
   const theme=localStorage.getItem('technical-recruiters.theme');
@@ -86,7 +88,7 @@ try {{
 FOOT = f'''
 </main>
 <footer>
-  <div class="wrap"><span>&copy; <span id="yr">2026</span> Technical Recruiters LLC</span><span><a href="/hire/">For companies</a> &middot; <a href="/#candidate-form">For candidates</a> &middot; <a href="https://www.linkedin.com/company/ustechnical-recruiters/" target="_blank" rel="noopener">LinkedIn</a></span></div>
+  <div class="wrap"><span>&copy; <span id="yr">2026</span> Technical Recruiters LLC</span><span><a href="/hire/">For companies</a> &middot; <a href="/#candidate-form">For candidates</a> &middot; <a href="https://www.linkedin.com/company/ustechnical-recruiters/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="/privacy/">Privacy &amp; cookies</a></span></div>
 </footer>
 <script>document.getElementById("yr").textContent=new Date().getFullYear();</script>
 </body>
@@ -299,6 +301,33 @@ def build_sitemap():
     xml += '</urlset>\n'
     open("sitemap.xml","w").write(xml); print("wrote sitemap.xml", len(urls), "urls")
 
+def build_privacy():
+    path = '/privacy/'
+    body = head('Privacy and cookies | Technical Recruiters', 'How we handle inquiries, site preferences and optional Google Analytics cookies.', path, [], 'website')
+    body += '''
+<section><div class="wrap"><article class="prose">
+  <p class="eyebrow">Technical Recruiters LLC</p>
+  <h1>Privacy and cookies</h1>
+  <p>We use the information you share to respond to your inquiry. You can use this website and both forms with analytics off.</p>
+  <div id="analytics-settings" class="callout">
+    <h3>Optional Google Analytics cookies</h3>
+    <p role="status" aria-live="polite">Analytics is off until you allow it. You can change your choice here at any time.</p>
+    <noscript>JavaScript is disabled. Analytics is off.</noscript>
+  </div>
+  <h2>When you get in touch</h2>
+  <p>If you are hiring, we use your contact details, company and role description to discuss the search. We include the page where you opened the form and, when available, the referring AI service. If you are looking for work, we use the profile, experience and preferences you provide to assess potential matches and follow up with you.</p>
+  <p>Our recruiting application and FormSubmit process inquiries for delivery and follow-up. Your contact details and written answers are kept separate from our website analytics.</p>
+  <h2>What this browser remembers</h2>
+  <p>We use browser storage to remember your display preferences and your analytics choice. We remember the analytics choice for up to 180 days. If a referral comes from ChatGPT, Claude or Grok, the site can remember the service name in the same tab for up to 30 minutes. It does not receive your conversation from those services.</p>
+  <h2>How we measure site usage</h2>
+  <p>If you allow analytics, Google Analytics uses first-party cookies to help us understand visits, traffic sources, device types, pages viewed, recruiting button clicks and completed inquiries. Google processes browser and device information, including connections to its servers. We use aggregate reports to improve the site. We disable advertising personalization and do not send form answers to Google Analytics.</p>
+  <p>Use the controls above to stop future analytics collection in this browser. Declining clears the Google Analytics cookies set by this site. You can also clear site data in your browser. Learn <a class="inline" href="https://policies.google.com/technologies/partner-sites">how Google uses data from sites that use its services</a>.</p>
+  <h2>Questions about your information</h2>
+  <p>For questions or requests about your information, reply to our email or contact <a class="inline" href="https://www.linkedin.com/company/ustechnical-recruiters/">Technical Recruiters on LinkedIn</a>.</p>
+</article></div></section>
+''' + FOOT
+    write(path, body)
+
 def build_directory():
     # Canonical, human-readable pages stay the single source of detailed answers.
     lines = ["# Technical Recruiters", "", "> "+PROFILE, "",
@@ -317,4 +346,4 @@ def build_directory():
 
 if __name__ == "__main__":
     for r in ROLES: build_role(r)
-    build_hire_index(); build_about(); build_placements(); build_sitemap(); build_directory()
+    build_hire_index(); build_about(); build_placements(); build_privacy(); build_sitemap(); build_directory()
